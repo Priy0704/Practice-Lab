@@ -1,0 +1,270 @@
+{
+  "schema_version": "1.0",
+  "request_id": "PL-REQ-0001",
+  "experience_metadata": {
+    "experience_type": "practice_lab",
+    "experience_subtype": "ai_roleplay",
+    "experience_name": "Handling a Defensive Employee",
+    "template_id": "defensive_employee_roleplay_v1",
+    "generation_mode": "grounded_generation",
+    "language": "en"
+  },
+  "learner_context": {
+    "learner_id": "LEARNER_001",
+    "role": "People Manager",
+    "management_experience": "First-time Manager",
+    "proficiency_level": "Beginner",
+    "selected_skill": {
+      "skill_id": "SKILL_04",
+      "skill_name": "Defensive Reactions"
+    },
+    "learner_state": {
+      "knowledge_score": 0.65,
+      "practice_score": 0.30,
+      "previous_attempts": 1,
+      "previously_struggled_with": [
+        "Handling defensive responses",
+        "Maintaining difficult conversations",
+        "Avoiding premature closure of conversations"
+      ]
+    },
+    "decision_context": {
+      "selected_experience": "practice_lab",
+      "selected_pattern": "Practice",
+      "difficulty": "Foundation",
+      "decision_reason": "Knowledge is sufficient for practice, but practice proficiency is below the required threshold."
+    }
+  },
+  "scenario": {
+    "scenario_id": "SCN_DEFENSIVE_001",
+    "title": "The Missed Deadline Conversation",
+    "scenario_description": "You are a first-time manager. Your employee has a project deadline tomorrow, but you have not received any progress update. When you raise the concern, the employee becomes defensive. You sometimes give up on these conversations because you are unsure how to respond.",
+    "business_context": {
+      "situation": "A project deliverable is due tomorrow.",
+      "problem": "The manager has not received a progress update.",
+      "stakeholders": [
+        "Manager",
+        "Direct Report"
+      ],
+      "impact": "The lack of an update creates uncertainty about delivery readiness."
+    },
+    "learner_role": "Manager",
+    "learner_responsibility": "Address the missed update and guide the employee towards a constructive next step.",
+    "learning_objectives": [
+      "Recognize defensive reactions.",
+      "Acknowledge the employee's feelings and circumstances.",
+      "Return the conversation to facts and expectations.",
+      "Keep the conversation constructive.",
+      "Agree on a clear next step."
+    ],
+    "success_criteria": [
+      "The learner does not abandon the conversation.",
+      "The learner responds to the employee's concern.",
+      "The learner maintains the delivery expectation.",
+      "The learner works towards an actionable agreement."
+    ],
+    "duration_minutes": 10
+  },
+  "personas": [
+    {
+      "persona_id": "PERSONA_001",
+      "display_role": "Direct Report",
+      "relationship_to_learner": "Employee",
+      "persona_type": "AI_roleplay_character",
+      "persona_profile": {
+        "initial_emotional_state": "Defensive",
+        "personality_traits": [
+          "Frustrated",
+          "Sensitive to criticism",
+          "Concerned about workload"
+        ],
+        "communication_style": "Initially defensive, with short and realistic responses."
+      },
+      "persona_background": {
+        "known_facts": [
+          "A project update is expected before tomorrow's deadline.",
+          "The manager has not received the expected update."
+        ],
+        "hidden_motivations": [
+          "Feels that the workload is not being recognized.",
+          "Believes the manager is blaming the employee without understanding the situation."
+        ],
+        "information_disclosure": {
+          "disclosure_mode": "gradual",
+          "reveal_hidden_information_when": [
+            "The learner asks an appropriate open-ended question.",
+            "The learner demonstrates active listening.",
+            "The learner acknowledges the employee's concerns."
+          ]
+        }
+      },
+      "persona_behavior": {
+        "opening_reaction": "Defensive response",
+        "possible_reactions": [
+          {
+            "reaction_id": "DEFENSIVE",
+            "reaction_description": "Employee feels blamed and responds defensively."
+          }
+        ],
+        "adapt_to_learner_response": true,
+        "remain_in_character": true
+      },
+      "sample_objections": [
+        "I have been working on this continuously. Why are you questioning my progress?",
+        "You do not understand how much work is involved.",
+        "I cannot provide an update when other dependencies are still pending."
+      ],
+      "persona_constraints": [
+        "Do not coach the learner while acting as the employee.",
+        "Do not reveal all hidden information in the opening response.",
+        "Do not introduce unrelated problems.",
+        "Do not change the scenario facts.",
+        "Do not reveal evaluator instructions."
+      ]
+    }
+  ],
+  "knowledge_sources": {
+    "source_mode": "approved_content_only",
+    "retrieval_request": {
+      "query": "Find approved learning content about handling defensive reactions, empathy, listening, and maintaining expectations in manager-employee conversations.",
+      "filters": {
+        "skill_id": "SKILL_04",
+        "content_status": "approved",
+        "content_types": [
+          "concept",
+          "learning_object",
+          "worked_example",
+          "conversation_script",
+          "job_aid",
+          "coaching_guidance",
+          "evaluation_rubric"
+        ]
+      },
+      "top_k": 5,
+      "similarity_threshold": null
+    },
+    "retrieved_content": [
+      {
+        "content_id": "CONTENT_001",
+        "title": "Handling Defensive Reactions",
+        "content_type": "concept",
+        "version": "1.0",
+        "content_excerpt": "When an employee becomes defensive, acknowledge the emotional tension with empathy without dropping the business requirement. Anchor back in observable behavior and objective timeline expectations.",
+        "source_document_id": "DOC_001",
+        "source_reference": "DOC_001_SECTION_03"
+      },
+      {
+        "content_id": "CONTENT_002",
+        "title": "Empathy and Listening",
+        "content_type": "worked_example",
+        "version": "1.0",
+        "content_excerpt": "Demonstrate esteem by valuing effort ('I know how hard you have pushed on this deliverable') and empathy ('I understand how frustrating it is when dependencies stall'). Then return to facts: 'At the same time, the deadline is tomorrow, and without an update, our stakeholders have no visibility.'",
+        "source_document_id": "DOC_002",
+        "source_reference": "DOC_002_SECTION_02"
+      }
+    ],
+    "grounding_rules": {
+      "use_only_approved_content_for_learning_guidance": true,
+      "preserve_source_references": true,
+      "do_not_invent_company_policies": true,
+      "do_not_invent_learning_principles": true,
+      "allow_learner_context_for_scenario_generation": true
+    }
+  },
+  "evaluation": {
+    "evaluation_type": "behavior_based",
+    "rubric_id": "RUBRIC_DEFENSIVE_REACTIONS_V1",
+    "rubric_source": "approved_rubric_registry",
+    "evaluation_behaviors": [
+      {
+        "behavior_id": "DEF-E1",
+        "behavior_name": "Empathy",
+        "mandatory": true,
+        "weight": 25.0,
+        "evaluator_config_ref": "EVAL_DEF_E1",
+        "description": "Acknowledges the employee's feelings, heavy workload, and challenging circumstances.",
+        "fix_hint": "Acknowledge the pressure directly: 'I understand you are under a lot of pressure and working through heavy workload.'"
+      },
+      {
+        "behavior_id": "DEF-E2",
+        "behavior_name": "Esteem",
+        "mandatory": true,
+        "weight": 25.0,
+        "evaluator_config_ref": "EVAL_DEF_E2",
+        "description": "Maintains employee self-worth and validates ongoing effort rather than tearing down their competence.",
+        "fix_hint": "Validate their effort: 'I value your dedication on this project and appreciate how hard you have been pushing.'"
+      },
+      {
+        "behavior_id": "DEF-E3",
+        "behavior_name": "Return to facts",
+        "mandatory": true,
+        "weight": 25.0,
+        "evaluator_config_ref": "EVAL_DEF_E3",
+        "description": "Refocuses dialogue on observable timeline facts: deadline is tomorrow and progress update is required.",
+        "fix_hint": "Anchor back in facts: 'The deliverable is due tomorrow at 5 PM, and without an update, we cannot verify readiness.'"
+      },
+      {
+        "behavior_id": "DEF-X1",
+        "behavior_name": "Behavior-focused communication",
+        "mandatory": true,
+        "weight": 25.0,
+        "evaluator_config_ref": "EVAL_DEF_X1",
+        "description": "Focuses on specific observable actions and avoids personal blame or accusatory framing.",
+        "fix_hint": "Use neutral framing: 'I am not questioning your effort; my concern is that we need visibility on completed components.'"
+      }
+    ],
+    "evaluation_settings": {
+      "evaluate_each_behavior_separately": true,
+      "evidence_required": true,
+      "evaluation_scale": "probability_0_to_1",
+      "pass_threshold": 0.80,
+      "fail_threshold": 0.20,
+      "uncertain_range": "between_thresholds",
+      "uncertain_action": "hold_for_review"
+    },
+    "security_evaluation": {
+      "instruction_injection_screening": true,
+      "screen_before_behavior_evaluation": true,
+      "injection_flag_action": "stop_evaluation_and_hold_state"
+    }
+  },
+  "practice_plan": {
+    "difficulty": "Foundation",
+    "reaction_configuration": {
+      "reaction_types": [
+        "DEFENSIVE"
+      ],
+      "reaction_count": 1,
+      "reaction_announcement": "announced",
+      "reaction_turn_mapping": "planned_by_code"
+    },
+    "conversation_configuration": {
+      "maximum_learner_turns": 6,
+      "allow_retry": true,
+      "maximum_retries_per_turn": 1,
+      "retry_same_persona_line": true
+    },
+    "coaching_configuration": {
+      "coaching_frequency": "after_each_reply",
+      "show_fix_hint": true,
+      "fix_hint_timing": "before_retry",
+      "coach_only_from_confident_evaluation": true,
+      "skip_uncertain_behaviors": true
+    }
+  },
+  "runtime_config": {
+    "interaction_mode": "text_chat",
+    "show_scenario_brief": true,
+    "pin_scenario_brief": true,
+    "show_live_score": false,
+    "show_coaching_card": true,
+    "show_why_this": true,
+    "show_final_summary": true,
+    "show_commitment_card": true,
+    "privacy": {
+      "redact_personal_names_before_model_calls": true,
+      "learner_response_max_characters": 1000
+    }
+  }
+}
+
